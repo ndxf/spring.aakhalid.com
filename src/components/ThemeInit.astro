@@ -1,0 +1,18 @@
+---
+// Inline blocking script — sets [data-theme] before first paint.
+// Default = verdant. localStorage key = 'theme'. Valid values: verdant | dark | light.
+---
+<script is:inline>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme =
+        stored === "dark" || stored === "light" || stored === "verdant"
+          ? stored
+          : "verdant";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "verdant");
+    }
+  })();
+</script>

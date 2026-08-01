@@ -1,0 +1,158 @@
+---
+const engagements = [
+  {
+    client: "PSL Tazama team",
+    role: "Senior Software Engineer · Product & Team Lead",
+    year: "2025 — Present",
+    body:
+      "On the Tazama open-source financial-crime and transaction-monitoring platform. Simulation Studio architect and delivery lead. UAT program lead. BaseMessage extension of the frms-coe-lib presented to the client's Technical Steering Committee. Introduced ADRs and QA automation across the program.",
+    tags: ["Fintech", "Architecture", "Delivery"],
+    link: { href: "https://tazama.org", label: "tazama.org" },
+  },
+  {
+    client: "Flowmancer",
+    role: "Platform Lead",
+    year: "2018 — 2024",
+    body:
+      "Designed, built, and maintained the e-commerce platform for an artisan handmade-props business over six years. Led incident recovery after a platform compromise — restored from verified backups, manually recovered six months of customer and order data. Hardened infrastructure, migrated hosting, resolved deliverability, and delivered GDPR compliance for the European customer base.",
+    tags: ["E-commerce", "Security", "GDPR"],
+  },
+  {
+    client: "Belle & Tangerine",
+    role: "WooCommerce Platform Lead",
+    year: "Multi-year engagement",
+    body:
+      "Built and ran the digital storefront for a small handmade-goods label. Custom inventory and stock-management plugins replacing subscription tooling; hundreds of orders per month at peak.",
+    tags: ["E-commerce", "WooCommerce"],
+  },
+  {
+    client: "Additional Spring Hosting clients",
+    role: "20+ engagements",
+    year: "2014 — Present",
+    body:
+      "Ten years of smaller builds: WordPress stores, WooCommerce integrations, custom admin tools, migration and recovery work. Happy to walk through specific examples on a call.",
+    tags: ["Various"],
+  },
+];
+---
+
+<section id="engagements" class="section engagements" aria-labelledby="engagements-h">
+  <div class="container engage-inner">
+    <p class="eyebrow">Track record</p>
+    <h2 id="engagements-h">Selected engagements</h2>
+    <p class="lede">
+      A representative slice, not an exhaustive list. Newest first. Ask for
+      the full CV or a targeted case study by email.
+    </p>
+    <ol class="list" role="list">
+      {engagements.map((e) => (
+        <li class="row">
+          <div class="row-meta">
+            <p class="row-year">{e.year}</p>
+            <ul class="row-tags" role="list">
+              {e.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="row-body">
+            <h3>
+              <span class="row-client">{e.client}</span>
+              <span class="row-role">{e.role}</span>
+            </h3>
+            <p>{e.body}</p>
+            {e.link && (
+              <a class="row-link" href={e.link.href} target="_blank" rel="noopener">
+                {e.link.label} →
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .engage-inner { max-width: 900px; }
+  .engagements h2 { margin-bottom: var(--space-3); }
+  .lede {
+    color: var(--fg-muted);
+    font-size: 1.05rem;
+    max-width: 62ch;
+    margin: 0 0 var(--space-7);
+    line-height: 1.6;
+  }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-6);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--border);
+  }
+  .row:last-child { border-bottom: 1px solid var(--border); }
+  .row-meta {}
+  .row-year {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin: 0 0 var(--space-3);
+  }
+  .row-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .row-tags li {
+    padding: 0.15rem 0.55rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.02em;
+  }
+  .row-body h3 {
+    margin: 0 0 var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .row-client { color: var(--fg); }
+  .row-role {
+    color: var(--accent-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .row-body p {
+    margin: 0 0 var(--space-3);
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  .row-link {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--accent-text);
+    border-bottom: 1px solid transparent;
+  }
+  .row-link:hover { border-bottom-color: var(--accent); }
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+    .row-body h3 { gap: 0.4rem 0.75rem; }
+  }
+</style>

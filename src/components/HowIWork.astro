@@ -1,0 +1,82 @@
+---
+const points = [
+  {
+    n: "01",
+    label: "One conversation, first",
+    body:
+      "Usually 30–45 minutes. What you're trying to build, what's in the way, what's already been tried. No slides, no pitch, no obligation.",
+  },
+  {
+    n: "02",
+    label: "Fixed scope, written proposal",
+    body:
+      "If there's a fit, you get a short written proposal with a defined outcome, timeline, and price. Not a rate card. Not a retainer with drift.",
+  },
+  {
+    n: "03",
+    label: "Do the work, hand it back",
+    body:
+      "Engagements end. Deliverables get handed off with the context your team needs to own them. If you want ongoing help after that, we agree on a new scope — never a rolling assumption.",
+  },
+];
+---
+
+<section id="how" class="section how" aria-labelledby="how-h">
+  <div class="container how-inner">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h">Three-step engagement.</h2>
+    <ol class="steps" role="list">
+      {points.map((p) => (
+        <li class="step">
+          <span class="step-num" aria-hidden="true">{p.n}</span>
+          <div class="step-body">
+            <h3>{p.label}</h3>
+            <p>{p.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how-inner { max-width: 820px; }
+  .how h2 { margin-bottom: var(--space-6); }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--accent-text);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    padding-top: 0.15em;
+  }
+  .step-body h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .step-body p {
+    margin: 0;
+    color: var(--fg-muted);
+    line-height: 1.65;
+    max-width: 60ch;
+  }
+  @media (max-width: 520px) {
+    .step { grid-template-columns: 40px 1fr; gap: var(--space-3); }
+    .step-num { font-size: 1.2rem; }
+  }
+</style>

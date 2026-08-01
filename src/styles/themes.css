@@ -1,0 +1,106 @@
+/*
+ * Three themes: solar (default), dark, light.
+ * Tokens on :root apply to all themes; each [data-theme] block overrides.
+ * `color-scheme` hints native form controls, scrollbar, etc.
+ */
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --measure: 68ch;
+  --content-max: 1080px;
+  --radius: 10px;
+  --radius-lg: 18px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Verdant — warm green: sage/moss bg, deep-lime accent, teal secondary.
+ * Also the fallback when JS is disabled (html:not([data-theme])).
+ *
+ * NB: --accent is for surfaces/borders/decoration (contrast-independent);
+ * --accent-text is the AA-compliant colour for text against --bg. */
+[data-theme="verdant"],
+html:not([data-theme]) {
+  color-scheme: light;
+  --bg: #dfe6cf;
+  --bg-elev: #d1dabc;
+  --bg-code: #cbd5b4;
+  --fg: #1c2a1e;
+  --fg-muted: #4a5a48;
+  --fg-subtle: #6b7a68;
+  --border: #b9c69f;
+  --border-strong: #93a377;
+  --accent: #5a8a2a;
+  --accent-text: #3f6318;
+  --accent-hover: #2f4a10;
+  --accent-2: #1f5a5a;
+  --accent-2-hover: #2c7a7a;
+  --link: var(--accent-text);
+  --link-hover: var(--accent-hover);
+  --selection-bg: rgba(90, 138, 42, 0.25);
+  --selection-fg: #1c2a1e;
+  --shadow: 0 1px 2px rgba(28, 42, 30, 0.06),
+    0 8px 24px -12px rgba(28, 42, 30, 0.18);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d100b;
+  --bg-elev: #171b13;
+  --bg-code: #1a1f16;
+  --fg: #eef1e6;
+  --fg-muted: #a5ac98;
+  --fg-subtle: #6f7666;
+  --border: #262c22;
+  --border-strong: #3a423a;
+  --accent: #9dd649;
+  --accent-text: #9dd649;
+  --accent-hover: #b5e670;
+  --accent-2: #4fd1b5;
+  --accent-2-hover: #6fe0c8;
+  --link: var(--accent-text);
+  --link-hover: var(--accent-hover);
+  --selection-bg: rgba(157, 214, 73, 0.28);
+  --selection-fg: #eef1e6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafcf4;
+  --bg-elev: #ffffff;
+  --bg-code: #f0f4e5;
+  --fg: #141a10;
+  --fg-muted: #4d5745;
+  --fg-subtle: #7a8272;
+  --border: #e2e8d1;
+  --border-strong: #c5ceb0;
+  --accent: #5a8a2a;
+  --accent-text: #3f6318;
+  --accent-hover: #2a4210;
+  --accent-2: #1f5a5a;
+  --accent-2-hover: #2c7a7a;
+  --link: var(--accent-text);
+  --link-hover: var(--accent-hover);
+  --selection-bg: rgba(90, 138, 42, 0.24);
+  --selection-fg: #141a10;
+  --shadow: 0 1px 2px rgba(23, 23, 23, 0.06),
+    0 8px 24px -12px rgba(23, 23, 23, 0.14);
+}
+

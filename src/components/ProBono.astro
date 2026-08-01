@@ -1,0 +1,90 @@
+---
+const probono = [
+  {
+    org: "Civics Education Trust NZ",
+    year: "2015 — 2018",
+    body:
+      "Helped set up the org's operational and technical footing so they could focus on what mattered — reaching underprivileged kids with civics education, at scale, without engineering distractions.",
+  },
+];
+---
+
+<section id="pro-bono" class="section pb" aria-labelledby="pb-h">
+  <div class="container pb-inner">
+    <p class="eyebrow">Not for hire — for free</p>
+    <h2 id="pb-h">Pro-bono work</h2>
+    <p class="lede">
+      Where the mission fits and the capacity is there, Spring takes on
+      non-profit engagements at cost or free. Not a rotation — an occasional
+      thing, listed here because it's part of the practice's history.
+    </p>
+    <ul class="list" role="list">
+      {probono.map((p) => (
+        <li class="item">
+          <div class="item-meta">
+            <p class="item-year">{p.year}</p>
+            <span class="item-tag">Non-profit</span>
+          </div>
+          <div class="item-body">
+            <h3 class="item-org">{p.org}</h3>
+            <p>{p.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pb-inner { max-width: 900px; }
+  .pb h2 { margin-bottom: var(--space-3); }
+  .lede {
+    color: var(--fg-muted);
+    font-size: 1rem;
+    max-width: 62ch;
+    margin: 0 0 var(--space-6);
+    line-height: 1.65;
+  }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-6);
+    padding: var(--space-4) 0;
+    border-top: 1px dashed var(--border);
+  }
+  .item:last-child { border-bottom: 1px dashed var(--border); }
+  .item-year {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin: 0 0 var(--space-2);
+  }
+  .item-tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.02em;
+  }
+  .item-org {
+    margin: 0 0 var(--space-2);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .item-body p {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  @media (max-width: 720px) {
+    .item { grid-template-columns: 1fr; gap: var(--space-3); }
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+const offerings = [
+  {
+    title: "Architecture review",
+    body:
+      "Independent look at what you've built, what you're about to build, or what you inherited. Distributed systems, event-driven flows, API surfaces, data topology, migration paths. Written report, live walkthrough, and a punch-list you can actually act on.",
+    icon: "layers",
+  },
+  {
+    title: "Fintech integration",
+    body:
+      "ISO 20022 message design, ISO 8583 lift-and-shift, PPA / TMS integration, real-time transaction monitoring, financial-crime detection. Comfortable in the Tazama ecosystem and in front of a Technical Steering Committee.",
+    icon: "wave",
+  },
+  {
+    title: "Delivery leadership",
+    body:
+      "Short-term engagements to unblock or right-size a program: POC scoping, UAT under PMO-style governance, cross-team coordination, stakeholder alignment. Best where an engineering leader is missing between the CTO and the ICs.",
+    icon: "flag",
+  },
+  {
+    title: "Small-team engineering",
+    body:
+      "Legacy Spring Hosting territory — hands-on build work for small businesses that want their platform to keep working while they run the business. Selective; happy to hand off to a bench of trusted collaborators when the fit is better.",
+    icon: "wrench",
+  },
+];
+---
+
+<section id="practice" class="section practice" aria-labelledby="practice-h">
+  <div class="container">
+    <p class="eyebrow">What Spring does</p>
+    <h2 id="practice-h">The practice</h2>
+    <p class="lede">
+      Four things Spring shows up for. Every engagement starts with a
+      conversation, a fixed scope, and a written proposal. No open-ended
+      retainers, no vague "advisory" arrangements.
+    </p>
+    <ul class="grid" role="list">
+      {offerings.map((o) => (
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">
+            {o.icon === "layers" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            )}
+            {o.icon === "wave" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12c2 0 2-3 4-3s2 3 4 3 2-3 4-3 2 3 4 3 2-3 4-3"/>
+                <path d="M2 18c2 0 2-3 4-3s2 3 4 3 2-3 4-3 2 3 4 3 2-3 4-3"/>
+              </svg>
+            )}
+            {o.icon === "flag" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            )}
+            {o.icon === "wrench" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            )}
+          </span>
+          <h3>{o.title}</h3>
+          <p>{o.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .practice h2 { margin-bottom: var(--space-3); }
+  .lede {
+    color: var(--fg-muted);
+    font-size: 1.05rem;
+    max-width: 62ch;
+    margin: 0 0 var(--space-6);
+    line-height: 1.6;
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+  .card {
+    padding: var(--space-5);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    color: var(--accent-text);
+    margin-bottom: var(--space-3);
+  }
+  .card-icon svg { width: 22px; height: 22px; }
+  .card h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .card p {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+</style>
